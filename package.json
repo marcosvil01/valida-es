@@ -1,0 +1,14 @@
+{
+  "name": "valida-es",
+  "version": "0.1.0",
+  "description": "Validadores de datos españoles sin dependencias: NIF/DNI/NIE/CIF, IBAN y CCC, código postal y provincia, teléfono, NSS.",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": { ".": { "types": "./index.d.ts", "default": "./index.js" } },
+  "files": ["index.js", "index.d.ts"],
+  "scripts": { "test": "node --test test.js" },
+  "keywords": ["nif", "dni", "nie", "cif", "iban", "ccc", "codigo-postal", "nss", "spain", "españa", "validator"],
+  "license": "MIT",
+  "engines": { "node": ">=18" }
+}

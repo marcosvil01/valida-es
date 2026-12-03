@@ -1,0 +1,16 @@
+export type NifType = 'DNI' | 'NIE' | 'CIF' | 'KLM';
+export declare function normalize(value: unknown): string;
+export declare function isDNI(value: unknown): boolean;
+export declare function isNIE(value: unknown): boolean;
+export declare function isCIF(value: unknown): boolean;
+export declare function isNIFKLM(value: unknown): boolean;
+export declare function nifType(value: unknown): NifType | null;
+export declare function isNIF(value: unknown): boolean;
+export declare function isCCC(value: unknown): boolean;
+export declare function isIBAN(value: unknown): boolean;
+export declare const PROVINCES: Readonly<Record<string, string>>;
+export declare function isPostalCode(value: unknown): boolean;
+export declare function provinceFromPostalCode(value: unknown): string | null;
+export declare function isPhone(value: unknown): boolean;
+export declare function isMobile(value: unknown): boolean;
+export declare function isNSS(value: unknown): boolean;
