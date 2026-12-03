@@ -1,5 +1,7 @@
 // Contraste diferencial con librerías ya usadas (solo desarrollo): node scripts/contrastar.js [n]
 // Genera casos aleatorios (mitad con control correcto, mitad al azar) y cuenta discrepancias.
+// CIF: aceptamos la cifra de control y su letra equivalente; spain-id exige una forma según el tipo.
+// Esa diferencia es esperada y se cuenta aparte; cualquier otra hace fallar el script.
 import { validDNI, validNIE, validCIF } from 'spain-id';
 import { isValidIBAN } from 'ibantools';
 import * as v from '../index.js';
@@ -37,6 +39,12 @@ const gens = {
   },
 };
 
+// La otra forma del mismo control (cifra <-> letra) la acepta la referencia: diferencia esperada.
+const otraForma = (x) => {
+  const c = x[8], alt = /\d/.test(c) ? 'JABCDEFGHI'[c] : String('JABCDEFGHI'.indexOf(c));
+  return validCIF(x.slice(0, 8) + alt);
+};
+
 const pairs = {
   DNI: [v.isDNI, validDNI], NIE: [v.isNIE, validNIE], CIF: [v.isCIF, validCIF],
   IBAN_ES: [v.isIBAN, isValidIBAN], IBAN_ES_OK: [v.isIBAN, isValidIBAN],
@@ -45,13 +53,14 @@ const pairs = {
 let total = 0;
 for (const [k, gen] of Object.entries(gens)) {
   const [mine, ref] = pairs[k];
-  let ok = 0, diff = 0; const ejemplos = [];
+  let ok = 0, diff = 0, esperadas = 0; const ejemplos = [];
   for (let i = 0; i < N; i++) {
     const x = gen(); const a = mine(x), b = ref(x);
     if (a) ok++;
+    if (a !== b && k === 'CIF' && a && !b && otraForma(x)) { esperadas++; continue; }
     if (a !== b) { diff++; if (ejemplos.length < 5) ejemplos.push(`${x} nuestro=${a} ref=${b}`); }
   }
   total += diff;
-  console.log(`${k.padEnd(10)} casos=${N} válidos=${ok} discrepancias=${diff}`, ejemplos.length ? '\n  ' + ejemplos.join('\n  ') : '');
+  console.log(`${k.padEnd(10)} casos=${N} válidos=${ok} discrepancias=${diff}${k === 'CIF' ? ` forma-del-control=${esperadas}` : ''}`, ejemplos.length ? '\n  ' + ejemplos.join('\n  ') : '');
 }
 process.exitCode = total ? 1 : 0;
