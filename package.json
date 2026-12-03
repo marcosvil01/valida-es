@@ -5,10 +5,38 @@
   "type": "module",
   "main": "./index.js",
   "types": "./index.d.ts",
-  "exports": { ".": { "types": "./index.d.ts", "default": "./index.js" } },
-  "files": ["index.js", "index.d.ts"],
-  "scripts": { "test": "node --test test.js test-vectores.js" },
-  "keywords": ["nif", "dni", "nie", "cif", "iban", "ccc", "codigo-postal", "spain", "españa", "validator"],
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts"
+  ],
+  "scripts": {
+    "test": "node --test test.js test-vectores.js",
+    "contrastar": "node scripts/contrastar.js"
+  },
+  "keywords": [
+    "nif",
+    "dni",
+    "nie",
+    "cif",
+    "iban",
+    "ccc",
+    "codigo-postal",
+    "spain",
+    "españa",
+    "validator"
+  ],
   "license": "MIT",
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "ibantools": "^4.5.4",
+    "spain-id": "^1.1.14"
+  }
 }

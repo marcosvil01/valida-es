@@ -67,3 +67,10 @@ test('entradas basura: nunca lanza y devuelve false/null', () => {
     assert.ok(r === false || r === null, `${name}(${String(x).slice(0, 20)}) = ${r}`);
   }
 });
+
+test('index.d.ts declara exactamente lo que exporta index.js', async () => {
+  const { readFileSync } = await import('node:fs');
+  const dts = readFileSync(new URL('./index.d.ts', import.meta.url), 'utf8');
+  const declared = [...dts.matchAll(/export declare (?:function|const) (\w+)/g)].map((m) => m[1]).sort();
+  assert.deepEqual(declared, Object.keys(v).sort());
+});

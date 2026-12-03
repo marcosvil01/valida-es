@@ -20,7 +20,7 @@ export function isNIE(value) {
   return DNI_LETTERS[n % 23] === v[8];
 }
 
-/** CIF / NIF de persona jurídica: letra de tipo + 7 cifras + control (cifra o letra según el tipo). */
+/** CIF / NIF de persona jurídica: letra de tipo + 7 cifras + control (cifra o su letra equivalente). */
 export function isCIF(value) {
   const v = normalize(value);
   if (!/^[ABCDEFGHJNPQRSUVW]\d{7}[0-9A-J]$/.test(v)) return false;
