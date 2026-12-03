@@ -2,6 +2,14 @@
   "name": "valida-es",
   "version": "0.1.0",
   "description": "Validadores de datos españoles sin dependencias: NIF/DNI/NIE/CIF, IBAN y CCC, código postal y provincia, teléfono.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marcosvil01/valida-es.git"
+  },
+  "homepage": "https://github.com/marcosvil01/valida-es#readme",
+  "bugs": {
+    "url": "https://github.com/marcosvil01/valida-es/issues"
+  },
   "type": "module",
   "main": "./index.js",
   "types": "./index.d.ts",
