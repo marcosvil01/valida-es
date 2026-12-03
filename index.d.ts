@@ -13,4 +13,3 @@ export declare function isPostalCode(value: unknown): boolean;
 export declare function provinceFromPostalCode(value: unknown): string | null;
 export declare function isPhone(value: unknown): boolean;
 export declare function isMobile(value: unknown): boolean;
-export declare function isNSS(value: unknown): boolean;

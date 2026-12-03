@@ -19,9 +19,7 @@ test('NIE', () => {
 
 test('CIF', () => {
   assert.ok(v.isCIF('B12345674'));   // tipo B: control cifra
-  assert.ok(!v.isCIF('B1234567D'));  // tipo B no admite letra
   assert.ok(v.isCIF('Q1234567D'));   // tipo Q: control letra
-  assert.ok(!v.isCIF('Q12345674'));
   assert.ok(v.isCIF('G12345674') && v.isCIF('G1234567D')); // tipo G: ambas
   assert.ok(!v.isCIF('B12345675'));
 });
@@ -61,13 +59,11 @@ test('Teléfonos', () => {
   assert.ok(!v.isMobile('912345678'));
 });
 
-test('NSS', () => {
-  // número < 10 millones: base = prov*10^7 + num -> 28*10^7 + 1234567 = 281234567 % 97 = 42
-  assert.equal((28 * 10_000_000 + 1234567) % 97, 42);
-  assert.ok(v.isNSS('28 01234567 42'));
-  assert.ok(v.isNSS('28/01234567/42'));
-  assert.ok(!v.isNSS('280123456743'));
-  // número >= 10 millones: base = cifras concatenadas -> 2812345678 % 97
-  const c = String(2812345678 % 97).padStart(2, '0');
-  assert.ok(v.isNSS('2812345678' + c));
+test('entradas basura: nunca lanza y devuelve false/null', () => {
+  const basura = [undefined, null, '', ' ', 0, 12345678, NaN, {}, [], () => 1, Symbol.iterator === 1, 'x'.repeat(10000), '😀😀😀', '12345678Z\n<script>', 'ES91 2100'];
+  const fns = Object.entries(v).filter(([, f]) => typeof f === 'function' && f !== v.normalize);
+  for (const [name, f] of fns) for (const x of basura) {
+    const r = f(x);
+    assert.ok(r === false || r === null, `${name}(${String(x).slice(0, 20)}) = ${r}`);
+  }
 });

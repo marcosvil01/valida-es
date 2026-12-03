@@ -33,10 +33,8 @@ export function isCIF(value) {
     } else sum += d;
   }
   const control = (10 - (sum % 10)) % 10;
-  const last = v[8];
-  if ('PQRSNW'.includes(v[0])) return last === CIF_LETTERS[control];
-  if ('ABEH'.includes(v[0])) return last === String(control);
-  return last === String(control) || last === CIF_LETTERS[control];
+  // La norma sobre qué tipos llevan letra o cifra es contradictoria; como python-stdnum, se aceptan ambas.
+  return v[8] === String(control) || v[8] === CIF_LETTERS[control];
 }
 
 /** NIF especial K/L/M (menores, residentes sin NIE, etc.): letra + 7 cifras + letra de control. */
@@ -71,9 +69,18 @@ export function isCCC(value) {
   return dc === v.slice(8, 10);
 }
 
-const IBAN_LENGTHS = { ES: 24, PT: 25, FR: 27, DE: 22, IT: 27, GB: 22, NL: 18, BE: 16, AD: 24, IE: 22, LU: 20, AT: 20, CH: 21 };
+// Longitudes del registro IBAN de SWIFT.
+const IBAN_LENGTHS = {
+  AD: 24, AE: 23, AL: 28, AT: 20, AZ: 28, BA: 20, BE: 16, BG: 22, BH: 22, BR: 29, BY: 28, CH: 21,
+  CR: 22, CY: 28, CZ: 24, DE: 22, DK: 18, DO: 28, EE: 20, EG: 29, ES: 24, FI: 18, FO: 18, FR: 27,
+  GB: 22, GE: 22, GI: 23, GL: 18, GR: 27, GT: 28, HR: 21, HU: 28, IE: 22, IL: 23, IQ: 23, IS: 26,
+  IT: 27, JO: 30, KW: 30, KZ: 20, LB: 28, LC: 32, LI: 21, LT: 20, LU: 20, LV: 21, MC: 27, MD: 24,
+  ME: 22, MK: 19, MR: 27, MT: 31, MU: 30, NL: 18, NO: 15, PK: 24, PL: 28, PS: 29, PT: 25, QA: 29,
+  RO: 24, RS: 22, SA: 24, SC: 31, SE: 24, SI: 19, SK: 24, SM: 27, ST: 25, SV: 28, TL: 23, TN: 24,
+  TR: 26, UA: 29, VA: 22, VG: 24, XK: 20,
+};
 
-/** IBAN (mod 97). Si es español, también comprueba el CCC. Países fuera de la tabla: solo mod 97 y 15-34 caracteres. */
+/** IBAN (mod 97 + longitud del país). Si es español, también comprueba el CCC. País fuera del registro: solo mod 97. */
 export function isIBAN(value) {
   const v = normalize(value);
   if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(v)) return false;
@@ -123,14 +130,4 @@ export function isPhone(value) {
 export function isMobile(value) {
   const v = normalize(value).replace(/^(\+34|0034)/, '');
   return /^[67]\d{8}$/.test(v);
-}
-
-/** Número de afiliación a la Seguridad Social (NSS/NAF): 12 cifras, control mod 97. */
-export function isNSS(value) {
-  const v = normalize(value).replace(/\//g, '');
-  if (!/^\d{12}$/.test(v)) return false;
-  const prov = Number(v.slice(0, 2));
-  const num = Number(v.slice(2, 10));
-  const base = num < 10_000_000 ? num + prov * 10_000_000 : Number(v.slice(0, 10));
-  return base % 97 === Number(v.slice(10));
 }
